@@ -60,7 +60,7 @@
 
   async function main() {
     const apercu = params.get("apercu");   // aperçu visuel sans session : ?apercu=connexion | consentement
-    if (apercu === "consentement") { show(consentView("prenom.nom@mediprix.fr", "Pharmacie du Village (Pérols)")); return; }
+    if (apercu === "consentement") { show(consentView("jean.dupont@pharmacie-exemple.fr", "Pharmacie de la Gare (Ville)")); return; }
     if (!authorizationId && apercu !== "connexion") return fail("Lien d'autorisation incomplet. Relancez la connexion depuis le Cockpit Médiprix.");
     const { data: { session } } = await sb.auth.getSession();
     if (!session || apercu === "connexion") {
